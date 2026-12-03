@@ -1,0 +1,25 @@
+# ---- Secrets (never push) ----
+secrets.h
+telegram_token.txt
+.env
+
+# ---- Local database (has the emergency contact's info) ----
+*.db
+*.sqlite
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- Node / React ----
+node_modules/
+frontend/dist_old/
+# frontend/dist is kept on purpose: Flask serves the rider page from it without npm.
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

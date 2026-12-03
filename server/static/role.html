@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RideGuard + BlindCycle</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f4f7; margin: 0; padding: 16px; color: #222; }
+  main { max-width: 760px; margin: 40px auto; }
+  h1 { margin: 0 0 4px 0; }
+  .sub { color: #666; margin-bottom: 24px; }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.role { display: block; background: white; border-radius: 10px; padding: 20px; text-decoration: none; color: #222;
+           box-shadow: 0 1px 4px rgba(0,0,0,0.1); border: 2px solid transparent; }
+  a.role:hover { border-color: #2563eb; }
+  a.role.last { border-color: #93c5fd; }
+  .role h2 { margin: 0 0 8px 0; }
+  .role p { margin: 4px 0; color: #555; font-size: 14px; }
+  .hint { color: #888; font-size: 13px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RideGuard + BlindCycle</h1>
+  <div class="sub">Bike safety: blind spot warnings and crash detection. Who is using this screen?</div>
+  <div class="roles">
+    <a class="role" id="rider" href="/rider/" onclick="remember('rider')">
+      <h2>I'm the rider</h2>
+      <p>Cars behind me (left and right distance, warnings).</p>
+      <p>Blind spot thresholds.</p>
+      <p>Crash alert status from RideGuard.</p>
+    </a>
+    <a class="role" id="observer" href="/observer" onclick="remember('observer')">
+      <h2>I'm an observer</h2>
+      <p>Is the rider OK? Crash detector state and crash history.</p>
+      <p>Emergency contact and impact threshold.</p>
+      <p>Blind spot summary (was a car close?).</p>
+    </a>
+  </div>
+  <div class="hint" id="hint"></div>
+</main>
+<script>
+  // Remember the last role on this device (no login needed)
+  function remember(role) {
+    try { localStorage.setItem("role", role); } catch (e) {}
+  }
+  let last = "";
+  try { last = localStorage.getItem("role") || ""; } catch (e) {}
+  if (last === "rider" || last === "observer") {
+    document.getElementById(last).className = "role last";
+    document.getElementById("hint").innerText = "Last time you used this screen as: " + last + ".";
+  }
+</script>
+</body>
+</html>

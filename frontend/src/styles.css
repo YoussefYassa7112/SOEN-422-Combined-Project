@@ -1,0 +1,209 @@
+/* Basic page styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #222;
+  background: #f4f4f4;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  margin: 0 0 5px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+p {
+  margin: 5px 0;
+}
+
+header p, .connection, .note, footer {
+  color: #666;
+}
+
+.connection {
+  margin: 12px 0;
+}
+
+/* Two sensor boxes, followed by settings and history */
+.sensors, .bottom-row {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sensors {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bottom-row {
+  grid-template-columns: 1fr 2fr;
+}
+
+section {
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  min-width: 0;
+}
+
+.distance {
+  margin: 8px 0 12px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.distance small {
+  font-size: 16px;
+  font-weight: normal;
+}
+
+/* Warning levels use both text and color */
+.status {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #eee;
+  color: #555;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.SAFE {
+  background: #dff0e2;
+  color: #246b32;
+}
+
+.WARNING {
+  background: #fff0c2;
+  color: #805900;
+}
+
+.CRITICAL, .SENSOR_ERROR, .OFFLINE {
+  background: #fce1e1;
+  color: #a12828;
+}
+
+.STALE {
+  background: #fff0c2;
+  color: #805900;
+}
+
+/* Threshold form */
+label {
+  display: block;
+  margin: 12px 0 6px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+button {
+  margin-top: 12px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #3267b1;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.note {
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Only the latest 5 readings and 3 warning changes are shown */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 7px 4px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.history-title {
+  margin-top: 18px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 4px;
+}
+
+/* Let small screens scroll rather than hide information */
+@media (max-width: 650px) {
+  body {
+    padding: 12px;
+  }
+
+  .bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  th, td {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+}
+
+/* Combined project: crash alert banner from RideGuard */
+.crash-banner {
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+header a {
+  color: #3267b1;
+}
